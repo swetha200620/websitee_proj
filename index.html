@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialHub Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">SocialHub Pro</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse d-none d-lg-flex">
+        <form class="ms-auto d-flex gap-2">
+          <input id="searchInput" class="form-control form-control-sm" type="search" placeholder="Search posts">
+          <button class="btn btn-outline-light btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#postModal">New Post</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Menu</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <input id="mobileSearchInput" class="form-control mb-3" type="search" placeholder="Search posts">
+      <button class="btn btn-primary w-100 mb-3" data-bs-toggle="modal" data-bs-target="#postModal">Create Post</button>
+      <div class="list-group">
+        <a href="#" class="list-group-item list-group-item-action active">Home</a>
+        <a href="#" class="list-group-item list-group-item-action">Trending</a>
+        <a href="#" class="list-group-item list-group-item-action">Messages</a>
+        <a href="#" class="list-group-item list-group-item-action">Profile</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="postModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Create Post</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <textarea id="modalPostText" class="form-control" rows="4" placeholder="Write something..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="publishPostBtn" class="btn btn-primary">Publish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-fluid app-shell">
+    <div class="row g-3">
+      <aside class="col-lg-3 d-none d-lg-block">
+        <div class="card shadow-sm mb-3">
+          <div class="card-body text-center">
+            <div class="avatar mb-2">S</div>
+            <h5 class="mb-1">Swetha</h5>
+            <p class="text-muted mb-0">@swetha_dev</p>
+          </div>
+        </div>
+
+        <div class="card shadow-sm mb-3">
+          <div class="card-header fw-semibold">Trending</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">#Bootstrap5</li>
+            <li class="list-group-item">#JavaScript</li>
+            <li class="list-group-item">#WebDesign</li>
+            <li class="list-group-item">#Frontend</li>
+          </ul>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-header fw-semibold">Suggestions</div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <div class="fw-semibold">Priya</div>
+                <small class="text-muted">@priya_ui</small>
+              </div>
+              <button class="btn btn-sm btn-primary follow-btn" type="button">Follow</button>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-semibold">Arun</div>
+                <small class="text-muted">@arun_code</small>
+              </div>
+              <button class="btn btn-sm btn-primary follow-btn" type="button">Follow</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="col-12 col-lg-6">
+        <div class="card shadow-sm mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Create Post</h5>
+            <textarea id="postText" class="form-control mb-3" rows="3" placeholder="What's on your mind?"></textarea>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted small">You can post text only in this demo</span>
+              <button id="postBtn" class="btn btn-primary" type="button">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feed">
+          <div class="card shadow-sm post-card mb-3" data-text="learning bootstrap and javascript">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <div class="avatar avatar-sm me-2 bg-primary">A</div>
+                <div>
+                  <h6 class="mb-0">Asha</h6>
+                  <small class="text-muted">2 hours ago</small>
+                </div>
+              </div>
+              <p class="post-content mb-3">Learning Bootstrap and JavaScript to build better websites.</p>
+              <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-outline-danger btn-sm like-btn" type="button"><i class="bi bi-heart me-1"></i><span>Like</span></button>
+                <button class="btn btn-outline-secondary btn-sm comment-btn" type="button"><i class="bi bi-chat-left-text me-1"></i><span>Comment</span></button>
+                <button class="btn btn-outline-secondary btn-sm share-btn" type="button"><i class="bi bi-share me-1"></i><span>Share</span></button>
+                <button class="btn btn-outline-warning btn-sm save-btn" type="button"><i class="bi bi-bookmark me-1"></i><span>Save</span></button>
+                <button class="btn btn-outline-dark btn-sm delete-btn ms-auto" type="button"><i class="bi bi-trash me-1"></i>Delete</button>
+              </div>
+              <div class="mt-3 comment-box d-none">
+                <input class="form-control form-control-sm" type="text" placeholder="Write a comment...">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="col-lg-3">
+        <div class="card shadow-sm mb-3">
+          <div class="card-header fw-semibold">Live Stats</div>
+          <div class="card-body">
+            <p class="mb-1">Posts: <span id="postCount">1</span></p>
+            <p class="mb-1">Likes: <span id="likeCount">0</span></p>
+            <p class="mb-0">Saves: <span id="saveCount">0</span></p>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h6 class="fw-semibold">About</h6>
+            <p class="text-muted small mb-0">This is a more complete Bootstrap 5 social media demo with working buttons and feed actions.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
